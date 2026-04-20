@@ -1,0 +1,28 @@
+# Python ignores
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+
+# Virtual Environments
+venv/
+venv*/
+env/
+ENV/
+
+# Data and Output Models
+data/raw/
+outputs/
+*.tif
+*.tiff
+*.geojson
+*.h5
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/

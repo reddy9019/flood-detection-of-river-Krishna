@@ -1,0 +1,42 @@
+paths:
+  raw_pre_flood: "data/raw/pre_flood/"
+  raw_flood: "data/raw/flood/"
+  dem: "data/raw/dem/n15_e074_1arc_v3.tif"
+  rainfall: "data/raw/rainfall/"
+  pre_mosaic: "data/processed/mosaics/pre_flood_mosaic.tif"
+  flood_mosaic: "data/processed/mosaics/flood_mosaic.tif"
+  flood_mask: "data/processed/masks/flood_mask.tif"
+  risk_zones: "data/processed/masks/risk_zones.tif"
+  flood_geojson: "outputs/flood_zones.geojson"
+  flood_geojson_july: "outputs/flood_zones_july.geojson"
+  flood_geojson_august: "outputs/flood_zones_august.geojson"
+  model_weights: "models/unet_flood.h5"
+
+preprocessing:
+  target_crs: "EPSG:4326"
+  clip_bbox: [74.0, 15.0, 77.0, 17.0]   # Krishna Basin bounding box
+  resolution: 10                          # metres
+
+model:
+  input_shape: [256, 256, 1]
+  batch_size: 8
+  epochs: 30
+  learning_rate: 0.0001
+  train_split: 0.8
+  max_patches: 500
+  threshold: 0.5
+
+flood_detection:
+  backscatter_threshold_std: 1.5         # multiplier on std dev
+  risk_levels:
+    high: 2
+    medium: 1
+    safe: 0
+
+dashboard:
+  map_center: [15.8, 74.5]
+  zoom_start: 9
+  colors:
+    flooded: "#FF0000"
+    medium_risk: "#FFFF00"
+    safe: "#00FF00"
