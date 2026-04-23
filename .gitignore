@@ -13,11 +13,17 @@ ENV/
 
 # Data and Output Models
 data/raw/
-outputs/
+outputs/*
 *.tif
 *.tiff
 *.geojson
 *.h5
+
+# explicitly allow the model file
+!models/unet_flood.h5
+
+# explicitly allow the small demo output maps
+!outputs/*.geojson
 
 # OS generated files
 .DS_Store
